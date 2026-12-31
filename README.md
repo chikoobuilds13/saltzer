@@ -2,7 +2,15 @@
 
 [![Verify](https://github.com/chikoobuilds13/saltzer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/chikoobuilds13/saltzer/actions/workflows/test.yml) · [Run the demo](#try-the-review-desk) · [Connect an agent](#connect-an-mcp-client) · [Security boundaries](SECURITY.md)
 
-A local approval desk for Model Context Protocol (MCP) agents. Agents propose changes. People decide which ones enter the SQLite register.
+**What should an AI agent be allowed to change on its own?**
+
+A support agent can summarize a complaint in seconds. Approving an $840 refund requires a different kind of authority. The same question comes up when a dispatcher releases a truck or an engineer approves a production change.
+
+I built Saltzer to make that boundary explicit. An agent using the Model Context Protocol (MCP) can read a record and propose a change. A human checks the evidence. At decision time, the server checks authority, expiry and whether the underlying record changed. The decision and register update share a SQLite transaction.
+
+[Take the reviewer’s seat](https://aaditya-builds.pages.dev/#project-saltzer) · [See the Winton freight integration](https://github.com/chikoobuilds13/winton#optional-integrations)
+
+A valid approval can still be a bad decision. Saltzer cannot tell whether an uploaded packing list belongs to the right truck. That judgment stays with the reviewer. In a pilot I would measure mistaken approvals, unnecessary escalations and time to resolution together.
 
 Open [the animated walkthrough](examples/story.html) locally after cloning. The walkthrough is scripted. Run the server below to exercise the rules.
 
