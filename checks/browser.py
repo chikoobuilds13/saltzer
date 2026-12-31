@@ -1,5 +1,6 @@
 """Run after installing Playwright and Chromium. Requires a free port 8765."""
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
@@ -24,12 +25,16 @@ try:
         page.goto(url)
         page.wait_for_selector(".actions")
         assert "#" not in page.url
+        out = Path("screenshots")
+        out.mkdir(exist_ok=True)
+        page.screenshot(path=out/"desktop-review.png", full_page=True)
         page.get_by_text("Approve hold",exact=True).click()
         page.locator("#notice").get_by_text(re.compile("applied")).wait_for()
         page.set_viewport_size({"width":375,"height":812})
         page.get_by_text("History",exact=True).click()
         page.locator("#list").get_by_text("WT-2103",exact=True).click()
         page.get_by_text("dispatcher · applied",exact=False).wait_for()
+        page.screenshot(path=out/"mobile-history.png", full_page=True)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.get_by_text("Lock desk").click()
         assert page.locator("#login").is_visible()

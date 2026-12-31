@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590">
+<title>Saltzer dispatch desk. Review a proposed hold before it changes the shipment register.</title>
+<defs><clipPath id="frame"><rect width="1100" height="590" rx="20"/></clipPath></defs>
+<g clip-path="url(#frame)" font-family="Arial, sans-serif" font-size="16" fill="#18213a">
+<rect width="1100" height="590" fill="#f4f6fa"/>
+<rect width="1100" height="74" fill="#101933"/>
+<path stroke="#82b6ff" stroke-width="6" d="M42 37l22-13M42 46l22-13M42 55l22-13"/>
+<text x="76" y="46" font-weight="bold" font-size="26" fill="white">Saltzer</text>
+<path stroke="#53617c" d="M185 24v27"/>
+<text x="206" y="44" fill="#c1cbe0">Dispatch review</text>
+<rect x="954" y="18" width="106" height="39" rx="9" fill="none" stroke="#65718c"/>
+<text x="1007" y="43" text-anchor="middle" fill="white">Lock desk</text>
+<text x="40" y="133" font-size="32" font-weight="bold">Shipment requests</text>
+<g fill="white" stroke="#dce3f0"><rect x="950" y="101" width="110" height="42" rx="9"/><rect x="40" y="165" width="354" height="385" rx="16"/><rect x="416" y="165" width="644" height="385" rx="16"/></g>
+<text x="1005" y="128" text-anchor="middle">Refresh ↻</text>
+<rect x="55" y="180" width="124" height="38" fill="#eaf0ff" rx="9"/>
+<text x="69" y="205" fill="#214ebc" font-weight="bold">Pending (3)</text>
+<text x="208" y="205" fill="#516079">History</text>
+<rect x="41" y="232" width="352" height="105" fill="#edf3ff"/>
+<path stroke="#285ce6" stroke-width="4" d="M42 232v105"/>
+<path stroke="#e1e7ef" d="M41 337h352M41 442h352M444 397h588"/>
+<g font-family="monospace" font-weight="bold" font-size="17"><text x="63" y="262">WT-2048</text><text x="63" y="367">WT-2094</text><text x="63" y="472">WT-2103</text></g>
+<text x="63" y="292">Newark → Cleveland</text><text x="63" y="397">Seattle → Portland</text><text x="63" y="502">Memphis → Nashville</text>
+<g font-size="14" fill="#596981"><text x="63" y="318">pending · 10:42 AM</text><text x="63" y="423">pending · 10:38 AM</text><text x="63" y="528">pending · 10:31 AM</text></g>
+<g fill="#fff1d7"><rect x="307" y="242" width="66" height="28" rx="14"/><rect x="307" y="452" width="66" height="28" rx="14"/><rect x="942" y="188" width="90" height="30" rx="15"/></g>
+<rect x="285" y="347" width="88" height="28" rx="14" fill="#def6ed"/>
+<g text-anchor="middle" font-size="14" font-weight="bold" fill="#8b4704"><text x="340" y="261">Hold</text><text x="340" y="471">Hold</text><text x="987" y="208">Pending</text><text x="329" y="366" fill="#11664d">Release</text></g>
+<text x="444" y="211" font-size="25" font-weight="bold">WT-2048</text>
+<text x="444" y="236" fill="#52627b">Newark → Cleveland · Revision 0</text>
+<rect x="444" y="253" width="588" height="76" rx="12" fill="#f4f6fa"/>
+<g fill="#52627b" font-size="14"><text x="465" y="280">At submission</text><text x="788" y="280">Requested</text></g>
+<g font-weight="bold" font-size="20"><text x="465" y="310">Clear</text><text x="788" y="310">Held</text><text x="725" y="298" font-size="28" fill="#6880a9">→</text></g>
+<text x="444" y="356" font-weight="bold">Agent’s reason</text>
+<text x="444" y="381" font-size="15">Seal number differs from the bill of lading. Verify with the shipper.</text>
+<text x="444" y="424" font-weight="bold">Activity</text><circle cx="450" cy="446" r="5" fill="#3664dd"/>
+<text x="464" y="451" font-size="15">Agent · Proposed</text>
+<text x="1032" y="451" text-anchor="end" font-size="14" fill="#52627b">10:42 AM</text>
+<text x="444" y="511" fill="#52627b" font-size="14">Expires 11:12 AM · Local register</text>
+<rect x="768" y="482" width="96" height="45" rx="9" fill="white" stroke="#cdd5e2"/>
+<rect x="878" y="482" width="154" height="45" rx="9" fill="#2456dc"/>
+<g text-anchor="middle" font-weight="bold"><text x="816" y="510">Reject</text><text x="955" y="510" fill="white">Approve hold</text></g>
+</g></svg>

@@ -1,8 +1,18 @@
 # Saltzer
 
-**An MCP agent can request a shipment hold. Only a dispatcher can apply it.**
+[![Verify](https://github.com/chikoobuilds13/saltzer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/chikoobuilds13/saltzer/actions/workflows/test.yml) · [Run the demo](#try-the-review-desk) · [Connect an agent](#connect-an-mcp-client) · [Security boundaries](SECURITY.md)
 
-A seal number on a freight document differs from the pickup record. The agent proposes a hold on WT-2048. The dispatcher checks the evidence, sees the exact transition from clear to held and decides. A second approval against the old shipment revision becomes stale.
+A dispatch desk for reviewing shipment holds and releases requested through the Model Context Protocol (MCP). The agent proposes a change. A dispatcher decides whether to apply it.
+
+[![Illustrated review desk showing shipment WT-2048, the proposed hold, the agent’s reason and the dispatcher’s choices](docs/dispatch.svg)](docs/dispatch.svg)
+
+*Illustrated preview with sample shipments. For real Chromium captures, open a successful [Verify run](https://github.com/chikoobuilds13/saltzer/actions/workflows/test.yml) with the dispatch-screens artifact.*
+
+### Follow one shipment
+
+| Agent proposes | Dispatcher reviews | Saltzer records |
+| --- | --- | --- |
+| A seal number differs from the bill of lading. The agent requests a hold on WT-2048. | The reviewer checks the evidence and sees **Clear → Held** before deciding. | Approval updates the local register and history together. Conflicting requests become stale. |
 
 Saltzer is a local reference implementation for a single dispatch team. It writes to a SQLite shipment register. All demo shipments are fictional. No carrier system, hosted model or paid API is needed.
 
