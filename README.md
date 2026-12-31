@@ -16,6 +16,12 @@ A dispatch desk for reviewing shipment holds and releases requested through the 
 
 Saltzer is a local reference implementation for a single dispatch team. It writes to a SQLite shipment register. All demo shipments are fictional. No carrier system, hosted model or paid API is needed.
 
+## Play a dispatch shift
+
+[Download the self-contained exercise](https://raw.githubusercontent.com/chikoobuilds13/saltzer/main/examples/saltzer.html) and open it in a browser. Inspect four fictional shipments, compare paperwork and predict what happens to competing or late approvals. Use **Retry request** and **Change reason** to compare an identical retry with a conflicting key.
+
+Run `python -m examples.replay` from the repository root to regenerate the offline decisions from SQLite. The exercise uses scripted messages. It does not contact the MCP server or a live carrier.
+
 ## Try the review desk
 
 Use Python 3.12 and an available local port 8765. From the repository root on macOS or Linux, run

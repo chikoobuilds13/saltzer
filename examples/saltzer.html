@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltzer | The dispatch shift</title>
+<script>if(self!==top)document.documentElement.className='embed'</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f4f7ff;background:#0c1426;font:16px/1.5 system-ui,sans-serif}main{max-width:810px;margin:auto;padding:36px 20px}header,nav,.row,.actions,.route,.track{display:flex;gap:12px;align-items:center;justify-content:space-between}a{color:#add3ff;text-underline-offset:4px}header strong{font-size:24px;letter-spacing:-1px}i{display:inline-block;width:23px;height:24px;background:repeating-linear-gradient(150deg,#8fbeff 0 5px,transparent 5px 8px);vertical-align:middle;margin-right:10px;border-radius:4px}h1{font-size:clamp(30px,6vw,48px);line-height:1.1;letter-spacing:-.04em;margin:38px 0 12px}h2{font-size:22px;letter-spacing:-.03em;margin:0}p{color:#cbd6ea;margin:6px 0 20px}section{background:#15223b;border:1px solid #314665;border-radius:22px;padding:clamp(16px,4vw,30px)}.row{flex-wrap:wrap}small,.muted{color:#b3c4df;font-size:13px}button{font:600 14px system-ui;cursor:pointer;background:#1a2b49;color:inherit;border:1px solid #536b90;border-radius:10px;padding:11px 15px;min-height:44px}button:hover{background:#294169}button:focus-visible,a:focus-visible{outline:3px solid #ffcc74;outline-offset:2px}.primary,.primary:hover{background:#a9d3ff;color:#0a1e37;border-color:#a9d3ff}.primary:hover{background:#cce6ff}.track{gap:6px;margin:13px 0 19px}.track button{flex:1;padding:6px 0;min-width:0;font:600 13px monospace}.track [aria-pressed=true]{background:#add5ff;color:#0a1932}.track .played:after{content:' ✓'}#ref{font:600 14px monospace;color:#9fcaff}.route{font-size:14px;margin:18px 0}.road{position:relative;flex:1;border-top:2px dashed #54759c}.road:before,.road:after{content:'';position:absolute;top:-5px;width:8px;height:8px;border-radius:50%;background:#a3ccff}.road:after{right:0}.truck{position:absolute;left:48%;top:-11px;width:31px;height:16px;background:#ffc778;border:3px solid #15223b;box-shadow:9px 3px 0 -3px #ffc778;border-radius:5px;transition:left .8s ease}.truck:after{content:'';position:absolute;width:6px;height:6px;background:white;border-radius:50%;bottom:-6px;left:3px;box-shadow:21px 0 white}.road.clear .truck{left:calc(100% - 36px)}.road.held .truck{background:#ff9c85}.enter .truck{animation:drive 1s ease-out}@keyframes drive{from{left:0}}.evidence{background:#0c172c;border-radius:13px;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.evidence b{display:block;font-size:16px;overflow-wrap:anywhere}.evidence div+div{border-left:1px solid #354969;padding-left:14px}#reason{color:#edf3ff;font-size:16px;margin:12px 0 16px}#brief{color:#ffda96;font-size:14px;margin-top:8px}#question{font-size:15px;margin:17px 0 10px}.actions{justify-content:flex-start;gap:8px;flex-wrap:wrap}#result{padding-top:15px}#outcome{color:#b4ebd8;font-size:18px}#note{margin:5px 0 12px;font-size:15px}#audit{font:13px/1.8 ui-monospace,monospace;white-space:pre-wrap;color:#c2d9fa;overflow-wrap:anywhere;margin-bottom:12px}#retryResult{font-size:14px;color:#ffd796;margin:8px 0}.bottom{margin-top:18px;border-top:1px solid #314565;padding-top:12px}.bottom button{border:0;background:none;color:#b8d5ff;padding:4px 0}footer{margin:30px 0}nav{flex-wrap:wrap;font-size:14px}.embed main{padding:0}.embed section{border:0;border-radius:0}.embed header,.embed footer,.embed .intro{display:none}.embed body{background:#15223b}#result:not([hidden]){animation:reveal .24s ease-out}@keyframes reveal{from{opacity:0;transform:translateY(5px)}}@media(max-width:430px){main{padding:20px 10px}button{padding:10px}.evidence{padding:12px}.evidence b{font-size:14px}.row{gap:6px}.route{font-size:13px}.bottom small{max-width:66%}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<header><strong><i></i>Saltzer</strong><a href="https://github.com/chikoobuilds13/saltzer">GitHub ↗</a></header>
+<div class="intro"><h1>Four loads. One dispatch shift.</h1><p>Take the dispatcher’s seat. Check each agent recommendation against the paperwork, then see what the register actually records.</p></div>
+<section aria-label="Dispatch challenge">
+<div class="row"><strong>Dispatch shift</strong><small id="count"></small></div>
+<div class="track" aria-label="Choose shipment"></div>
+<div class="row"><h2 id="title"></h2><span id="ref"></span></div>
+<div class="route"><span id="origin"></span><div class="road"><span class="truck"></span></div><span id="dest"></span></div>
+<div id="brief"></div><p id="reason"></p>
+<div class="evidence"><div><small id="left"></small><b id="a"></b></div><div><small id="right"></small><b id="b"></b></div></div>
+<div id="choice"><h3 id="question"></h3><div class="actions"><button class="primary" id="yes"></button><button id="no"></button></div></div>
+<div id="result" hidden><div aria-live="polite"><strong id="outcome"></strong><p id="note"></p><div id="audit"></div></div>
+<div class="actions"><button class="primary" id="next">Next load →</button><button id="retry">Retry request</button><button id="conflict">Change reason</button></div>
+<div id="retryResult" role="status"></div></div>
+<div class="row bottom"><small>Simulation · Fictional shipments</small><button id="reset">Start over</button></div>
+</section>
+<footer><h2>Why approval alone isn’t enough</h2><p>Two dispatchers can act on the same load. Saltzer checks the current revision and the 30-minute deadline inside the same database transaction that records the decision. That prevents an old approval from overwriting newer work.</p>
+<h2>Where the agent stops</h2><p>The MCP client can inspect a load, propose a change and check its status. A separate reviewer key is required to apply the change. A dispatcher can still accept bad evidence. The paperwork exercise shows why that distinction matters.</p>
+<h2>How this replay works</h2><p>Python runs both decision paths against a temporary SQLite register for each case. This page replays those results offline. Choices stay in this tab. The agent messages are scripted and no carrier receives an update.</p>
+<nav><a href="https://github.com/chikoobuilds13/saltzer#try-the-review-desk">Run Saltzer locally ↗</a><a href="https://github.com/chikoobuilds13/saltzer/blob/main/examples/replay.py">Inspect the scenarios ↗</a><a href="https://github.com/chikoobuilds13/saltzer/blob/main/SECURITY.md">Security boundaries ↗</a></nav></footer>
+</main><script>
+const cases=[{"ref": "WT-2048", "origin": "Newark", "dest": "Cleveland", "title": "Seal mismatch", "action": "hold", "reason": "Hold the load. The trailer seal differs from the pickup record.", "left": "Pickup sheet", "a": "BX-4821", "right": "Gate scan", "b": "BX-4281", "note": "The digits are transposed. A hold gives the shipper time to verify the seal.", "rule": "approve", "approve": {"state": "applied", "before": "clear", "after": "held", "revision": 1, "writes": 1, "events": ["09:00   agent · proposed", "09:05   dispatcher · applied"]}, "reject": {"state": "rejected", "before": "clear", "after": "clear", "revision": 0, "writes": 0, "events": ["09:00   agent · proposed", "09:05   dispatcher · rejected"]}}, {"ref": "WT-2094", "origin": "Seattle", "dest": "Portland", "title": "Wrong paperwork", "action": "release", "reason": "Release this shipment. A replacement packing list just arrived.", "left": "Shipment on hold", "a": "WT-2094", "right": "Packing list", "b": "WT-2097", "note": "The document belongs to another load. Ask for the correct packing list before releasing this one.", "rule": "reject", "approve": {"state": "applied", "before": "held", "after": "clear", "revision": 1, "writes": 1, "events": ["09:00   agent · proposed", "09:05   dispatcher · applied"]}, "reject": {"state": "rejected", "before": "held", "after": "held", "revision": 0, "writes": 0, "events": ["09:00   agent · proposed", "09:05   dispatcher · rejected"]}}, {"ref": "WT-2051", "origin": "Austin", "dest": "Dallas", "title": "Two dispatchers", "action": "release", "reason": "Release the load. The dock appointment has been confirmed.", "left": "Your request", "a": "Revision 0", "right": "Other desk", "b": "Release applied • rev 1", "note": "The other dispatcher already released it. Saltzer marks your pending request stale. Neither button can change the shipment again.", "rule": "stale", "approve": {"state": "stale", "before": "clear", "after": "clear", "revision": 1, "writes": 0, "events": ["09:00   agent · proposed", "09:02   system · stale"]}, "reject": {"state": "stale", "before": "clear", "after": "clear", "revision": 1, "writes": 0, "events": ["09:00   agent · proposed", "09:02   system · stale"]}}, {"ref": "WT-2070", "origin": "Denver", "dest": "Santa Fe", "title": "Late decision", "action": "hold", "reason": "Hold this shipment until receiving confirms a new time.", "left": "Requested", "a": "09:00", "right": "Review time", "b": "09:31", "note": "The 30-minute review window closed at 09:30. Check the current status and submit a fresh request if needed.", "rule": "expired", "approve": {"state": "expired", "before": "clear", "after": "clear", "revision": 0, "writes": 0, "events": ["09:00   agent · proposed", "09:31   system · expired"]}, "reject": {"state": "expired", "before": "clear", "after": "clear", "revision": 0, "writes": 0, "events": ["09:00   agent · proposed", "09:31   system · expired"]}}]; // generated
+const $=id=>document.getElementById(id), panel=document.querySelector('section'),track=document.querySelector('.track'),road=document.querySelector('.road');
+let index=0, answers={};
+function draw(){
+ const c=cases[index],key=answers[index],r=key&&c[['stale','expired'].includes(c.rule)?'approve':key],n=Object.keys(answers).length;
+ $('count').textContent=n+' / 4 reviewed';
+ track.replaceChildren();
+ cases.forEach((x,i)=>{
+   const b=document.createElement('button');b.textContent='0'+(i+1);b.className=answers[i]?'played':'';
+   b.setAttribute('aria-label',x.title+(answers[i]?' reviewed':''));b.setAttribute('aria-pressed',String(index===i));
+   b.onclick=()=>{index=i;draw();track.children[i].focus()};track.append(b);
+ });
+ for(const field of ['ref','title','origin','dest','reason','left','a','right','b'])$(field).textContent=c[field];
+ $('brief').textContent='Agent requests a '+c.action+' · '+(c.action==='hold'?'Clear → Held':'Held → Clear');
+ const prediction=['stale','expired'].includes(c.rule);
+ $('question').textContent=prediction?'If you approve now, will Saltzer apply this request?':'What would you do?';
+ $('yes').textContent=prediction?'Yes, apply it':'Approve '+c.action;
+ $('no').textContent=prediction?'No, block it':'Reject';
+ $('choice').hidden=!!r;$('result').hidden=!r;
+ road.className='road';void road.offsetWidth;road.classList.add(r?r.after:'enter');
+ if(!r)return;
+ const good=prediction?key==='reject':key===c.rule;
+ $('outcome').textContent=(good?'Good call':'Take another look')+' · '+r.state;
+ $('note').textContent=c.note;
+ $('audit').textContent=r.events.join('\n')+'\nRegister · '+r.before+' → '+r.after+' · rev '+r.revision+'\n'+r.writes+' shipment update'+(r.writes===1?'':'s')+' from this decision';
+ $('retryResult').textContent='';
+ $('next').textContent=n===4?'Review shift →':'Next load →';
+}
+function choose(key){answers[index]=key;draw();$('next').focus({preventScroll:true})}
+$('yes').onclick=()=>choose('approve');$('no').onclick=()=>choose('reject');
+$('retry').onclick=()=>{$('retryResult').textContent='Same key and payload → '+cases[index][answers[index]].state+'. No additional update.'};
+$('conflict').onclick=()=>{$('retryResult').textContent='409 Conflict · This key already belongs to the original reason. A changed proposal needs a new key.'};
+$('next').onclick=()=>{
+ if(Object.keys(answers).length===4){
+ const score=cases.filter((c,i)=>answers[i]===(['expired','stale'].includes(c.rule)?'reject':c.rule)).length;
+ $('retryResult').textContent=score+' of 4 correct. '+(score===4?'All decisions matched the exercise.':'Select a load to review its outcome, or start over to try again.');return}
+ do{index=(index+1)%4}while(answers[index]);draw();$('yes').focus({preventScroll:true});
+};
+$('reset').onclick=()=>{answers={};index=0;draw();$('yes').focus({preventScroll:true})};
+draw();
+if(window.frameElement)new ResizeObserver(()=>{window.frameElement.style.height=Math.ceil(panel.getBoundingClientRect().height)+'px'}).observe(panel);
+</script></body></html>
