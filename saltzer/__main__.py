@@ -7,6 +7,7 @@ from pathlib import Path
 import uvicorn
 from .api import create
 from .store import Register
+from .policy import Policy
 
 
 def main():
@@ -20,6 +21,13 @@ def main():
             parser.error("--add requires a persistent register")
         temp = tempfile.TemporaryDirectory()
         db = Register(Path(temp.name)/"demo.db")
+        db.add_refund("RF-812", 84000)
+        db.propose("refund", "RF-812", "refund", "Customer reports a duplicate charge.", 0)
+        db.add_deployment("DP-42", "Checkout 2.8", True, True)
+        for key in ("first", "second"):
+            db.propose(key, "DP-42", "deploy", "Checkout checks passed. Verify the rollout window.", 0)
+        supervisor = secrets.token_urlsafe(32)
+        print("Supervisor http://127.0.0.1:8765/#"+supervisor)
         for ref, route, action, reason in [
             ("WT-2048","Newark → Cleveland","hold","Seal number differs from the bill of lading. Verify with the shipper."),
             ("WT-2051","Austin → Dallas","release","Receiving team confirmed the revised dock appointment."),
@@ -36,7 +44,8 @@ def main():
     else:
         path = Path(args.db)
         path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-        db = Register(path)
+        supervisor = os.getenv("SALTZER_SUPERVISOR")
+        db = Register(path, policy=Policy(int(os.getenv("SALTZER_LIMIT_CENTS", "50000"))))
         if args.add:
             ref, route = args.add
             if not re.fullmatch("[A-Z0-9-]{1,32}", ref) or not route.strip():
@@ -44,7 +53,7 @@ def main():
             db.add(ref, route)
             return
         agent, reviewer = os.environ["SALTZER_AGENT"], os.environ["SALTZER_REVIEWER"]
-    uvicorn.run(create(db, agent, reviewer), host="127.0.0.1", port=8765, access_log=False)
+    uvicorn.run(create(db, agent, reviewer, supervisor), host="127.0.0.1", port=8765, access_log=False)
 
 
 if __name__ == "__main__":

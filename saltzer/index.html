@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saltzer · Dispatch review</title><link rel="stylesheet" href="/ui/style.css"><script defer src="/ui/desk.js"></script></head>
-<body><header><nav><strong><i></i>Saltzer</strong><span>Dispatch review</span><button id="lock" hidden>Lock desk</button></nav></header>
+<title>Saltzer · Approval desk</title><link rel="stylesheet" href="/ui/style.css"><script defer src="/ui/desk.js"></script></head>
+<body><header><nav><strong><i></i>Saltzer</strong><span>Approval desk</span><button id="lock" hidden>Lock desk</button></nav></header>
 <main>
 <form id="login"><h1>Unlock review desk</h1><label>Reviewer key<input id="key" type="password" required autocomplete="off"></label><button class="primary">Unlock</button></form>
 <p id="notice" role="status"></p>
 <div id="desk" hidden>
-<div class="heading"><h1>Shipment requests</h1><button id="refresh">Refresh ↻</button></div>
+<div class="heading"><h1>Review requests</h1><button id="refresh">Refresh ↻</button></div>
 <div class="layout"><section><div class="filters"><button id="pending"></button><button id="history">History</button></div><div id="list"></div></section>
 <article id="detail"></article></div>
 </div></main></body></html>

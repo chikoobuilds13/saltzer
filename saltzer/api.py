@@ -19,7 +19,7 @@ class Proposal(BaseModel):
     ref: Ref
     revision: int = Field(ge=0, le=9223372036854775806)
     reason: Reason
-    action: Literal["hold", "release"]
+    action: Literal["hold", "release", "refund", "deploy"]
 
 
 class Decision(BaseModel):
@@ -27,7 +27,10 @@ class Decision(BaseModel):
     decision: Literal["approve", "reject"]
 
 
-def create(register, agent, reviewer):
+def create(register, agent, reviewer, supervisor=None):
+    reviewers = (reviewer,) if supervisor is None else (reviewer, supervisor)
+    if supervisor is not None and (supervisor in (agent, reviewer) or len(supervisor)<32 or not supervisor.isascii()):
+        raise ValueError("Use a separate supervisor secret")
     if agent == reviewer or any(len(k) < 32 or not k.isascii() for k in (agent, reviewer)):
         raise ValueError("Use distinct random credentials with at least 32 ASCII characters.")
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -56,9 +59,15 @@ def create(register, agent, reviewer):
 
     @app.exception_handler(KeyError)
     async def missing(request, exc):
-        return JSONResponse({"detail":"Unknown shipment or request."}, status_code=404)
+        return JSONResponse({"detail":"Unknown record or request."}, status_code=404)
 
-    @app.get("/loads/{ref}", dependencies=guard(agent, reviewer))
+    def role(request):
+        if supervisor and secrets.compare_digest(request.headers["authorization"].encode(), ("Bearer "+supervisor).encode()):
+            return "supervisor"
+        return "reviewer"
+
+    @app.get("/records/{ref}", dependencies=guard(agent, *reviewers))
+    @app.get("/loads/{ref}", dependencies=guard(agent, *reviewers))
     def load(ref: str):
         return register.shipment(ref)
 
@@ -66,17 +75,20 @@ def create(register, agent, reviewer):
     def propose(body: Proposal):
         return register.propose(**body.model_dump())
 
-    @app.get("/requests", dependencies=guard(reviewer))
-    def inbox():
-        return register.inbox()
+    @app.get("/requests", dependencies=guard(*reviewers))
+    def inbox(request: Request):
+        return register.inbox() | {"role": role(request)}
 
-    @app.get("/requests/{rid}", dependencies=guard(agent, reviewer))
+    @app.get("/requests/{rid}", dependencies=guard(agent, *reviewers))
     def status(rid: str):
         return register.request(rid)
 
-    @app.post("/requests/{rid}/decision", dependencies=guard(reviewer))
-    def decide(rid: str, body: Decision):
-        return register.decide(rid, body.decision)
+    @app.post("/requests/{rid}/decision", dependencies=guard(*reviewers))
+    def decide(rid: str, body: Decision, request: Request):
+        try:
+            return register.decide(rid, body.decision, role(request))
+        except PermissionError as exc:
+            raise HTTPException(403, str(exc)) from exc
 
     @app.get("/")
     def index():

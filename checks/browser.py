@@ -39,6 +39,15 @@ try:
         page.get_by_text("Lock desk").click()
         assert page.locator("#login").is_visible()
         assert not errors, errors
+        for width in (320, 390, 1280):
+            page.set_viewport_size({"width":width,"height":844})
+            page.goto(Path("examples/story.html").resolve().as_uri())
+            for label, ref in [("Refunds","RF-812"),("Deploys","DP-42"),("Freight","WT-2048")]:
+                page.get_by_text(label,exact=True).click()
+                page.get_by_text(ref,exact=True).wait_for()
+                page.get_by_text("Replay ↻").click()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not errors, errors
         browser.close()
 finally:
     proc.terminate()

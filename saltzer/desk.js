@@ -2,6 +2,7 @@
 const byId = id => document.getElementById(id);
 let token = location.hash.slice(1);
 window.history.replaceState(null, "", "/");
+let role;
 let mode = "pending", selected, epoch = 0;
 const stamp = t => new Date(t * 1000).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
 function node(tag, text, cls) {
@@ -45,7 +46,7 @@ async function show(row) {
   try {
     const r = await api("/requests/"+row.id);
     if (current !== epoch) return;
-    const hold = r.action === "hold";
+
     const status = (label,value) => group("",node("small",label),node("b",value));
     const log = group("events",node("h3","Activity"));
     for (const e of r.events) {
@@ -56,11 +57,15 @@ async function show(row) {
     panel.replaceChildren(
       group("row",node("h2",r.ref),node("span",r.state,"badge "+r.state)),
       node("p",row.route+" · Revision "+r.revision,"route"),
-      group("change",status("At submission",hold?"Clear":"Held"),node("span","→"),status("Requested",hold?"Held":"Clear")),
+      group("change",status("At submission",r.source),node("span","→"),status("Requested",r.target)),
       group("reason",node("h3","Agent’s reason"),node("p",r.reason)),
       log);
     if (r.state !== "pending") return;
     panel.append(node("small","Expires "+stamp(r.expires)+" · Approval updates the local register."));
+    if (r.required === "supervisor" && role !== "supervisor") {
+      panel.append(node("p","Supervisor review required. Open the supervisor desk to decide."));
+      return;
+    }
     const actions = group("actions");
     for (const choice of ["reject","approve"]) {
       const btn = node("button",choice==="approve"?"Approve "+r.action:"Reject",choice==="approve"?"primary":"");
@@ -85,6 +90,7 @@ async function refresh() {
   try {
     const data = await api("/requests");
     if (current !== epoch) return;
+    role = data.role;
     byId("login").hidden = true;
     byId("desk").hidden = byId("lock").hidden = false;
     byId("pending").textContent = "Pending ("+data.requests.filter(r=>r.state==="pending").length+")";

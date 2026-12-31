@@ -27,7 +27,13 @@ async def shipment(ref: Annotated[str, Field(pattern=r"^[A-Z0-9-]{1,32}$")]) -> 
 
 
 @mcp.tool()
-async def propose_change(ref: str, revision: int, action: Literal["hold","release"],
+async def record(ref: Annotated[str, Field(pattern=r"^[A-Z0-9-]{1,32}$")]) -> dict[str, object]:
+    """Read trusted shipment, refund or deployment details and revision."""
+    return await call("/records/"+ref)
+
+
+@mcp.tool()
+async def propose_change(ref: str, revision: int, action: Literal["hold","release","refund","deploy"],
                          reason: str, idem: str) -> dict[str, object]:
     """Submit for human review. Use a unique key per intent, reused for identical retries."""
     return await call("/requests", dict(ref=ref, revision=revision, action=action,

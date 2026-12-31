@@ -2,7 +2,28 @@
 
 [![Verify](https://github.com/chikoobuilds13/saltzer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/chikoobuilds13/saltzer/actions/workflows/test.yml) · [Run the demo](#try-the-review-desk) · [Connect an agent](#connect-an-mcp-client) · [Security boundaries](SECURITY.md)
 
-A dispatch desk for reviewing shipment holds and releases requested through the Model Context Protocol (MCP). The agent proposes a change. A dispatcher decides whether to apply it.
+A local approval desk for Model Context Protocol (MCP) agents. Agents propose changes. People decide which ones enter the SQLite register.
+
+Open [the animated walkthrough](examples/story.html) locally after cloning. The walkthrough is scripted. Run the server below to exercise the rules.
+
+| Scenario | Register rule | Demo |
+| --- | --- | --- |
+| Shipment | Review holds and releases against current status | WT-2048 |
+| Refund | Above $500 USD requires supervisor access | RF-812 · $840 |
+| Deployment | Failed checks block submission. Production requires supervisor access | DP-42 · Checkout 2.8 |
+
+Use the **Open** link for regular review and the separate **Supervisor** link for escalations. Approve one DP-42 request and check History for the stale competing request. Only the local register changes. Payment processing, CI integrations and carrier updates are outside this demo.
+
+For persistent use, set a distinct random `SALTZER_SUPERVISOR` secret to enable elevated decisions and `SALTZER_LIMIT_CENTS` to adjust the USD threshold. Keep secrets separate from the agent. Back up existing registers before first startup for automatic schema migration. Trusted operators can seed records from Python using the same database while the service is stopped.
+
+```python
+from saltzer.store import Register
+db = Register(".saltzer/register.db")
+db.add_refund("RF-812", 84000)
+db.add_deployment("DP-42", "Checkout 2.8", production=True, passed=True)
+```
+
+The check result is supplied by the operator. Use a new reference for each new artifact or check result. Policy is evaluated at decision time. This is a single-team prototype with role keys and no individual identity tracking.
 
 [![Illustrated review desk showing shipment WT-2048, the proposed hold, the agent’s reason and the dispatcher’s choices](docs/dispatch.svg)](docs/dispatch.svg)
 
@@ -41,6 +62,7 @@ Start the desk first. Configure your MCP host to run the virtual environment's P
 
 | Tool | Example arguments | Result |
 |---|---|---|
+| record | `{"ref":"RF-812"}` | Read any record before proposing refund or deploy |
 | shipment | `{"ref":"WT-2051"}` | Current status, route and revision |
 | propose_change | `{"ref":"WT-2051","revision":1,"action":"hold","reason":"Check the replacement seal","idem":"seal-2051-1"}` | A pending request with an ID |
 | request_status | `{"request_id":"<id from proposal>"}` | Current state and event history |

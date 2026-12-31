@@ -20,6 +20,7 @@ class Integration(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             db = Register(Path(tmp)/"test.db")
             db.add("WT-1","A to B")
+            db.add_refund("RF-1",84000)
             agent, reviewer = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
             server = uvicorn.Server(uvicorn.Config(create(db,agent,reviewer),
                 host="127.0.0.1", port=8765, log_level="error"))
@@ -32,13 +33,17 @@ class Integration(unittest.TestCase):
                 async with stdio_client(cfg) as (r,w), ClientSession(r,w) as session:
                     await session.initialize()
                     names = {t.name for t in (await session.list_tools()).tools}
-                    self.assertEqual(names,{"shipment","request_status","propose_change"})
+                    self.assertEqual(names,{"record","shipment","request_status","propose_change"})
 
                     async def call(tool, **data):
                         res = await session.call_tool(tool, data)
                         self.assertFalse(res.isError, res.content)
                         return res.structuredContent
 
+                    self.assertEqual((await call("record",ref="RF-1"))["cents"],84000)
+                    refund = await call("propose_change",ref="RF-1",revision=0,action="refund",
+                                        reason="Duplicate charge",idem="refund-one")
+                    self.assertEqual((await call("request_status",request_id=refund["id"]))["required"],"supervisor")
                     load = await call("shipment",ref="WT-1")
                     proposal = await call("propose_change",ref="WT-1",revision=load["revision"],
                                           reason="Verify seal",action="hold",idem="test")
