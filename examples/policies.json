@@ -1,0 +1,9 @@
+{
+  "refund_limit_cents": 50000,
+  "cases": [
+    {"kind":"refund", "action":"refund", "cents":50000},
+    {"kind":"refund", "action":"refund", "cents":50001},
+    {"kind":"deployment", "action":"deploy", "production":true, "passed":false},
+    {"kind":"shipment", "action":"hold"}
+  ]
+}

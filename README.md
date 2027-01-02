@@ -1,6 +1,18 @@
 # Saltzer
 
+[MIT license](LICENSE) · [Contribute](CONTRIBUTING.md)
+
 [![Verify](https://github.com/chikoobuilds13/saltzer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/chikoobuilds13/saltzer/actions/workflows/test.yml) · [Run the demo](#try-the-review-desk) · [Connect an agent](#connect-an-mcp-client) · [Security boundaries](SECURITY.md)
+
+## Use with your own team
+
+Use Python 3.12 to try approval routing without installing the server. Copy [examples/policies.json](examples/policies.json) and adjust the limit in cents. At the sample limit, 50000 cents requires a reviewer and 50001 a supervisor. A failed deployment check blocks the action. Preview accepts a JSON file or stdin. It only describes required roles and transitions. It cannot check a real identity, authorize a request or modify the register. Install requirements.txt for the full service and tests.
+
+```sh
+git clone https://github.com/chikoobuilds13/saltzer.git
+cd saltzer
+python -m saltzer.preview examples/policies.json
+```
 
 **What should an AI agent be allowed to change on its own?**
 
